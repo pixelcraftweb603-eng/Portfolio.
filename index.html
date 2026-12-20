@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXELCRAFT STUDIO | Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+:root{
+--bg:#0b0615;
+--purple:#8b5cf6;
+--pink:#d946ef;
+--white:#f8f4ff;
+--muted:#aaa0bb;
+--card:#171025;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:var(--bg);
+color:var(--white);
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:500px;height:500px;
+background:#7414c5;
+filter:blur(170px);
+opacity:.20;
+top:-200px;left:-150px;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:400px;height:400px;
+background:#a21caf;
+filter:blur(170px);
+opacity:.15;
+bottom:-150px;right:-150px;
+z-index:-1;
+}
+
+/* NAVIGATION */
+
+nav{
+width:100%;
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(11,6,21,.88);
+backdrop-filter:blur(20px);
+border-bottom:1px solid #ffffff12;
+}
+
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:#c084fc}
+
+.nav-links{
+display:flex;
+gap:27px;
+align-items:center;
+}
+
+.nav-links a{
+color:#c5bbd5;
+text-decoration:none;
+font-size:13px;
+transition:.3s;
+}
+
+.nav-links a:hover{color:#d8a4ff}
+
+.nav-btn{
+background:linear-gradient(120deg,#7c3aed,#c026d3);
+padding:11px 19px;
+border-radius:30px;
+color:white!important;
+}
+
+/* HERO */
+
+.hero{
+min-height:88vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:90px 10%;
+gap:50px;
+}
+
+.hero-content{
+max-width:620px;
+animation:slideUp 1s ease;
+}
+
+.tag{
+display:inline-block;
+border:1px solid #a855f755;
+background:#8b5cf615;
+padding:9px 17px;
+border-radius:30px;
+font-size:12px;
+color:#d8b4fe;
+margin-bottom:25px;
+letter-spacing:1px;
+}
+
+.hero h1{
+font-size:clamp(42px,6vw,75px);
+line-height:1.08;
+font-weight:900;
+}
+
+.gradient{
+background:linear-gradient(90deg,#c084fc,#e879f9,#a78bfa);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+color:var(--muted);
+font-size:16px;
+line-height:1.9;
+margin-top:22px;
+max-width:510px;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:32px;
+}
+
+.btn{
+padding:14px 25px;
+border-radius:30px;
+text-decoration:none;
+font-size:14px;
+font-weight:600;
+transition:.3s;
+display:inline-block;
+}
+
+.primary{
+background:linear-gradient(120deg,#7c3aed,#c026d3);
+color:white;
+box-shadow:0 0 25px #9333ea40;
+}
+
+.secondary{
+border:1px solid #ffffff30;
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px #a855f755;
+}
+
+/* PROFILE */
+
+.profile-area{
+position:relative;
+animation:float 4s ease-in-out infinite;
+}
+
+.profile-frame{
+width:290px;
+height:350px;
+border-radius:150px 150px 35px 35px;
+padding:5px;
+background:linear-gradient(145deg,#c084fc,#a855f7,#ec4899);
+box-shadow:0 0 55px #9333ea40;
+}
+
+.profile-frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+border-radius:145px 145px 30px 30px;
+display:block;
+background:#20152e;
+}
+
+.profile-label{
+position:absolute;
+bottom:25px;
+left:-35px;
+background:#21152e;
+border:1px solid #a855f755;
+padding:13px 20px;
+border-radius:15px;
+font-size:12px;
+box-shadow:0 10px 30px #0008;
+}
+
+.profile-label span{color:#c084fc}
+
+/* SECTIONS */
+
+section{padding:90px 10%}
+
+.section-heading{
+text-align:center;
+margin-bottom:50px;
+}
+
+.section-heading small{
+color:#c084fc;
+letter-spacing:4px;
+font-size:11px;
+}
+
+.section-heading h2{
+font-size:clamp(30px,4vw,43px);
+margin-top:12px;
+}
+
+.section-heading p{
+color:var(--muted);
+margin-top:12px;
+font-size:14px;
+}
+
+/* ABOUT */
+
+.about-card{
+max-width:850px;
+margin:auto;
+background:linear-gradient(135deg,#1b102c,#120c20);
+border:1px solid #a855f733;
+padding:40px;
+border-radius:25px;
+line-height:1.9;
+color:#c8bdd7;
+box-shadow:0 15px 50px #0003;
+}
+
+.about-card h3{
+color:white;
+font-size:25px;
+margin-bottom:15px;
+}
+
+/* SKILLS */
+
+.skills{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.skill-card{
+background:var(--card);
+border:1px solid #ffffff12;
+padding:27px;
+border-radius:20px;
+transition:.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-8px);
+border-color:#a855f7;
+background:#211432;
+}
+
+.skill-card .icon{font-size:30px;margin-bottom:15px}
+.skill-card h3{font-size:17px;margin-bottom:8px}
+
+.skill-card p{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+}
+
+/* PROJECTS */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.project-card{
+background:var(--card);
+border:1px solid #ffffff15;
+border-radius:20px;
+overflow:hidden;
+transition:.35s;
+}
+
+.project-card:hover{
+transform:translateY(-9px);
+border-color:#a855f7;
+box-shadow:0 15px 35px #7c3aed22;
+}
+
+.project-preview{
+height:180px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px;
+position:relative;
+}
+
+.love{background:linear-gradient(135deg,#3d0754,#a21caf)}
+.birthday{background:linear-gradient(135deg,#54156c,#b83280)}
+.anniversary{background:linear-gradient(135deg,#160d35,#5b21b6)}
+
+.project-info{padding:23px}
+.project-info h3{font-size:19px;margin-bottom:10px}
+
+.project-info p{
+font-size:13px;
+line-height:1.7;
+color:var(--muted);
+}
+
+.project-info a{
+display:inline-block;
+margin-top:18px;
+color:#d8b4fe;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+}
+
+/* PROCESS */
+
+.process{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.process-card{
+border:1px solid #ffffff12;
+background:#160e23;
+padding:25px;
+border-radius:18px;
+}
+
+.process-card span{
+color:#c084fc;
+font-size:30px;
+font-weight:800;
+}
+
+.process-card h3{margin:12px 0}
+
+.process-card p{
+font-size:13px;
+color:var(--muted);
+line-height:1.7;
+}
+
+/* CONTACT */
+
+.contact-box{
+max-width:850px;
+margin:auto;
+padding:40px;
+background:linear-gradient(135deg,#211331,#130c20);
+border:1px solid #a855f744;
+border-radius:25px;
+}
+
+.contact-box h3{
+font-size:26px;
+margin-bottom:10px;
+}
+
+.contact-box>p{
+color:var(--muted);
+font-size:14px;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.contact-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:30px;
+}
+
+.contact-item{
+padding:18px;
+border:1px solid #ffffff15;
+border-radius:14px;
+background:#ffffff05;
+}
+
+.contact-item small{
+color:#c084fc;
+display:block;
+margin-bottom:7px;
+}
+
+.contact-item a{
+color:white;
+text-decoration:none;
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.contact-item a:hover{color:#d8b4fe}
+
+/* FORM */
+
+form input,
+form textarea,
+form select{
+width:100%;
+padding:15px;
+margin-bottom:14px;
+border:1px solid #ffffff20;
+background:#0d0817;
+border-radius:12px;
+color:white;
+font-family:inherit;
+outline:none;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus{
+border-color:#a855f7;
+}
+
+form textarea{
+height:120px;
+resize:vertical;
+}
+
+form select{
+cursor:pointer;
+}
+
+form select option{
+background:#171025;
+color:white;
+}
+
+form button{
+border:none;
+cursor:pointer;
+font-family:inherit;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px 10%;
+text-align:center;
+border-top:1px solid #ffffff12;
+color:#8f839e;
+font-size:12px;
+line-height:2;
+}
+
+footer strong{color:#c084fc}
+
+/* ANIMATIONS */
+
+@keyframes slideUp{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+.reveal{
+opacity:0;
+transform:translateY(35px);
+transition:all .8s ease;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+nav{
+padding:18px 5%;
+flex-direction:column;
+gap:17px;
+}
+
+.logo{font-size:19px}
+
+.nav-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:13px 19px;
+}
+
+.nav-links a{font-size:12px}
+.nav-btn{padding:8px 13px}
+
+.hero{
+flex-direction:column-reverse;
+text-align:center;
+padding:65px 7%;
+gap:45px;
+}
+
+.hero-content{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.hero p{font-size:14px}
+.hero-buttons{justify-content:center}
+
+.profile-frame{
+width:230px;
+height:280px;
+}
+
+.profile-label{left:-20px}
+
+section{padding:70px 7%}
+
+.skills,.projects,.process{
+grid-template-columns:1fr;
+}
+
+.about-card,.contact-box{padding:25px}
+.contact-details{grid-template-columns:1fr}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<div class="logo">PIXELCRAFT <span>STUDIO.</span></div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact" class="nav-btn">Contact Me</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="tag">✦ AI-ASSISTED WEB DESIGNER</div>
+
+<h1>
+Turning Ideas Into
+<span class="gradient">Beautiful Websites.</span>
+</h1>
+
+<p>
+I create beautiful, creative, and personalized websites that turn your special moments into unforgettable digital experiences.
+</p>
+
+<div class="hero-buttons">
+<a href="#projects" class="btn primary">Explore My Work ↗</a>
+<a href="#contact" class="btn secondary">Let's Work Together</a>
+</div>
+
+</div>
+
+<div class="profile-area">
+<div class="profile-frame">
+<img src="profile.jpg" alt="John Wisly Gutierrez Profile Picture">
+</div>
+<div class="profile-label">
+✦ Created with <span>creativity & passion</span>
+</div>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+
+<div class="section-heading">
+<small>GET TO KNOW ME</small>
+<h2>About <span class="gradient">Me</span></h2>
+<p>A little introduction about the creator behind PixelCraft Studio.</p>
+</div>
+
+<div class="about-card">
+<h3>Hello! I'm John Wisly Gutierrez. 👋</h3>
+
+<p>
+I'm an aspiring AI-assisted web designer and the creator of
+<strong style="color:#c084fc">PIXELCRAFT STUDIO</strong>.
+</p>
+
+<p>
+I enjoy creating personalized websites using HTML, CSS, and JavaScript. My goal is to transform simple ideas into beautiful digital experiences that people can share and remember.
+</p>
+
+<p>
+From romantic love letters to birthday surprises and anniversary websites, I create digital projects with creativity, attention to detail, and passion.
+</p>
+</div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+
+<div class="section-heading">
+<small>WHAT I CAN CREATE</small>
+<h2>My <span class="gradient">Skills</span></h2>
+<p>Creative digital experiences made with passion.</p>
+</div>
+
+<div class="skills">
+
+<div class="skill-card">
+<div class="icon">💻</div>
+<h3>HTML & CSS</h3>
+<p>Building responsive website layouts with beautiful designs and creative styling.</p>
+</div>
+
+<div class="skill-card">
+<div class="icon">🤖</div>
+<h3>AI-Assisted Design</h3>
+<p>Using AI tools to help develop creative website concepts and digital experiences.</p>
+</div>
+
+<div class="skill-card">
+<div class="icon">✨</div>
+<h3>Website Animation</h3>
+<p>Adding beautiful transitions, glowing effects, and interactive website elements.</p>
+</div>
+
+<div class="skill-card">
+<div class="icon">💌</div>
+<h3>Love Letter Websites</h3>
+<p>Personalized digital letters made to express love and appreciation.</p>
+</div>
+
+<div class="skill-card">
+<div class="icon">🎂</div>
+<h3>Birthday Websites</h3>
+<p>Unique birthday surprises with beautiful layouts and special messages.</p>
+</div>
+
+<div class="skill-card">
+<div class="icon">💜</div>
+<h3>Anniversary Websites</h3>
+<p>Romantic digital experiences to celebrate meaningful relationships.</p>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+
+<div class="section-heading">
+<small>MY CREATIVE COLLECTION</small>
+<h2>Featured <span class="gradient">Projects</span></h2>
+<p>Every website is created to make every moment special.</p>
+</div>
+
+<div class="projects">
+
+<div class="project-card">
+<div class="project-preview love">💌</div>
+<div class="project-info">
+<h3>Love Letter Website</h3>
+<p>A personalized digital love letter with beautiful designs, meaningful messages, and romantic animations.</p>
+<a href="https://pixelcraftweb603-eng.github.io/love-letter-web/" target="_blank">View Project ↗</a>
+</div>
+</div>
+
+<div class="project-card">
+<div class="project-preview birthday">🎂</div>
+<div class="project-info">
+<h3>Birthday Website</h3>
+<p>A creative birthday surprise featuring colorful visuals, special greetings, and memorable moments.</p>
+<a href="https://pixelcraftweb603-eng.github.io/birthday-web/" target="_blank">View Project ↗</a>
+</div>
+</div>
+
+<div class="project-card">
+<div class="project-preview anniversary">💍</div>
+<div class="project-info">
+<h3>Anniversary Website</h3>
+<p>A special website celebrating love, memories, and beautiful moments together.</p>
+<a href="https://pixelcraftweb603-eng.github.io/Anniversary-website-/" target="_blank">View Project ↗</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PROCESS -->
+<section class="reveal">
+
+<div class="section-heading">
+<small>HOW I WORK</small>
+<h2>My Creative <span class="gradient">Process</span></h2>
+<p>From your idea to your own personalized website.</p>
+</div>
+
+<div class="process">
+
+<div class="process-card">
+<span>01</span>
+<h3>Share Your Idea</h3>
+<p>Tell me what kind of website you want and the details you would like included.</p>
+</div>
+
+<div class="process-card">
+<span>02</span>
+<h3>Design & Create</h3>
+<p>I work on the layout, colors, details, and interactive elements of your website.</p>
+</div>
+
+<div class="process-card">
+<span>03</span>
+<h3>Launch & Share</h3>
+<p>Your website can be published through GitHub Pages and shared using a link or QR code.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+
+<div class="section-heading">
+<small>LET'S CREATE SOMETHING</small>
+<h2>Get In <span class="gradient">Touch</span></h2>
+<p>Have an idea? Let's turn it into something beautiful.</p>
+</div>
+
+<div class="contact-box">
+
+<h3>Let's Build Your Idea. 💜</h3>
+
+<p>
+Whether it's a birthday surprise, love letter, anniversary website, or a personalized digital project, feel free to contact me!
+</p>
+
+<div class="contact-details">
+
+<div class="contact-item">
+<small>📸 INSTAGRAM</small>
+<a href="https://instagram.com/wuaze-lei" target="_blank">@wuaze-lei</a>
+</div>
+
+<div class="contact-item">
+<small>✉️ GMAIL</small>
+<a href="mailto:pixelcraftweb603@gmail.com">pixelcraftweb603@gmail.com</a>
+</div>
+
+<div class="contact-item">
+<small>📱 PHONE NUMBER</small>
+<a href="tel:09931412182">09931412182</a>
+</div>
+
+<div class="contact-item">
+<small>▶ YOUTUBE</small>
+<a href="https://youtube.com/" target="_blank">Visit YouTube</a>
+</div>
+
+</div>
+
+<h3>Project Inquiry</h3>
+<p>Tell me about the website you want me to create.</p>
+
+<form id="projectForm">
+
+<input type="text" id="clientName" placeholder="Your Name" required>
+
+<input type="email" id="clientEmail" placeholder="Your Gmail Address" required>
+
+<select id="projectType" required>
+<option value="" disabled selected>✨ Choose Your Desired Project</option>
+<option value="Love Letter Website">💌 Love Letter Website</option>
+<option value="Birthday Website">🎂 Birthday Website</option>
+<option value="Anniversary Website">💍 Anniversary Website</option>
+<option value="Personal Portfolio Website">👤 Personal Portfolio Website</option>
+<option value="Business Website">💼 Business Website</option>
+<option value="QR Code Design">📱 QR Code Design</option>
+<option value="Surprise Website">✨ Surprise Website</option>
+<option value="Custom Website">🎨 Custom Website</option>
+<option value="Other Project">💡 Other Project</option>
+</select>
+
+<textarea id="projectMessage" placeholder="Tell me about your project..." required></textarea>
+
+<button type="submit" class="btn primary">Send Project Inquiry ↗</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="logo">PIXELCRAFT <span>STUDIO.</span></div>
+<p>Your Ideas, Our Digital Creation.</p>
+<p>© 2026 PixelCraft Studio. Created by John Wisly Gutierrez.</p>
+</footer>
+
+<script>
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
+
+// PROJECT INQUIRY EMAIL
+
+document.getElementById('projectForm').addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const name=document.getElementById('clientName').value;
+const email=document.getElementById('clientEmail').value;
+const project=document.getElementById('projectType').value;
+const message=document.getElementById('projectMessage').value;
+
+const subject=encodeURIComponent("New Project Inquiry - "+project);
+
+const body=encodeURIComponent(
+"Name: "+name+
+"\nEmail: "+email+
+"\nProject: "+project+
+"\n\nProject Details:\n"+message
+);
+
+window.location.href=
+"mailto:pixelcraftweb603@gmail.com?subject="+subject+"&body="+body;
+
+});
+
+</script>
+
+</body>
+</html>
